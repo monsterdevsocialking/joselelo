@@ -128,7 +128,10 @@ export default function App() {
   }, []);
 
   const openWhatsApp = ({ name, phone, plan = '' }) => {
-    const message = `Olá, SocialKing! Sou ${name}. O meu WhatsApp é ${phone}.${plan ? ` Tenho interesse no plano ${plan}.` : ' Gostaria de conversar sobre os vossos serviços.'}`;
+    const identity = name ? ` Sou ${name}.` : '';
+    const contact = phone ? ` O meu WhatsApp é ${phone}.` : '';
+    const interest = plan ? ` Tenho interesse no plano ${plan}.` : ' Gostaria de conversar sobre os vossos serviços.';
+    const message = `Olá, SocialKing!${identity}${contact}${interest}`;
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
   const goTo = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
