@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Instagram, Menu, X, MoveUpRight, Plus, Minus, Check } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Instagram, Menu, X, MoveUpRight, Plus, Minus, Check, Lightbulb } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -153,7 +153,7 @@ export default function App() {
           <div className="cover-top cover-meta"><span>AGÊNCIA CRIATIVA DIGITAL</span><span>LUANDA · ANGOLA</span></div>
           <div className="cover-center">
             <div className="cover-kicker cover-meta"><span>ESTRATÉGIA</span><i /> <span>CRIATIVIDADE</span><i /> <span>IMPACTO</span></div>
-            <div className="cover-word-wrap"><h1 className="cover-word">SOCIALKING<span className="reg">®</span></h1></div>
+            <div className="cover-word-wrap"><h1 className="cover-word">SOCIALKING<Lightbulb className="cover-lamp" aria-label="Símbolo da SocialKing" strokeWidth={2.4} /></h1></div>
             <div className="cover-bottomline cover-meta"><span>CRIAMOS. CONECTAMOS. CONQUISTAMOS.</span><span>THE YELLOW ISSUE / Nº 001</span></div>
           </div>
           <div className="cover-foot cover-meta"><span>MARCA COM INTENÇÃO.</span><span>SCROLL TO EXPLORE <ArrowDownRight size={16} /></span></div>
