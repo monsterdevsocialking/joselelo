@@ -104,15 +104,12 @@ export default function App() {
         gsap.set('.reveal', { autoAlpha: 1, y: 0, clipPath: 'inset(0 0 0 0)' });
         return;
       }
-      gsap.fromTo('.cover-word', { y: 54, autoAlpha: 0, scale: 1.035, rotate: 1.5 }, { y: 0, autoAlpha: 1, scale: 1, rotate: 0, duration: 1.25, ease: 'power4.out', delay: .12, clearProps: 'transform' });
-      gsap.fromTo('.cover-meta', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .1, delay: .55, ease: 'power2.out' });
       ScrollTrigger.create({
         trigger: cover.current, start: 'top top', end: 'bottom top',
         onUpdate: self => {
           if (nav.current) nav.current.classList.toggle('nav-visible', self.progress > .12);
         }
       });
-      gsap.to('.cover-word', { scale: .975, y: -8, ease: 'none', scrollTrigger: { trigger: cover.current, start: 'top top', end: 'bottom top', scrub: .8 } });
       gsap.utils.toArray('.reveal').forEach((el) => {
         gsap.fromTo(el, { y: 42, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
