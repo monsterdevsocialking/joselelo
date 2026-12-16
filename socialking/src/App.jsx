@@ -70,7 +70,7 @@ function CurvedInput({ onSubmit }) {
   const [expanded, setExpanded] = useState(false);
   const submit = (e) => {
     e.preventDefault();
-    const digits = phone.replace(/\\D/g, '');
+    const digits = phone.replace(/\D/g, '');
     if (name.trim().length < 2) return setError('Escreve o teu nome para continuarmos.');
     if (digits.length < 9) return setError('Confirma o teu número de WhatsApp.');
     setError('');
