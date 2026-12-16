@@ -120,11 +120,14 @@ export default function App() {
     return () => { ctx.revert(); ScrollTrigger.getAll().forEach(t => t.kill()); };
   }, []);
 
-  const openWhatsApp = ({ name = '', message = '', plan = '' }) => {
+  const whatsappUrl = ({ name = '', message = '', plan = '' }) => {
     const text = plan
       ? `Olá, SocialKing! Tenho interesse no plano ${plan}. Gostaria de receber mais informações.`
-      : `Olá, SocialKing!\\n\\nNome: ${name}\\n\\nMensagem: ${message}`;
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      : `Olá, SocialKing!\n\nNome: ${name}\n\nMensagem: ${message}`;
+    return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  };
+  const openWhatsApp = (data) => {
+    window.location.assign(whatsappUrl(data));
   };
   const goTo = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
 
@@ -255,7 +258,7 @@ export default function App() {
                 <div className="plan-price"><strong>{plan.price}</strong><span>KZ <small>/ MÊS</small></span></div>
                 <div className="plan-rule" />
                 <ul>{plan.items.map(item => <li key={item}><Check size={15}/>{item}</li>)}</ul>
-                <button className="plan-cta" onClick={() => openWhatsApp({plan:plan.name})}>QUERO O PLANO {plan.name} <ArrowUpRight size={17}/></button>
+                <a className="plan-cta" href={whatsappUrl({plan:plan.name})} target="_blank" rel="noopener noreferrer">QUERO O PLANO {plan.name} <ArrowUpRight size={17}/></a>
               </article>)}
             </div>
             <p className="pricing-note">* O investimento em publicidade e eventuais custos de influenciadores são definidos conforme as necessidades de cada campanha.</p>
