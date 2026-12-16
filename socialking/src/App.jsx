@@ -167,7 +167,7 @@ export default function App() {
               <div className="cover-center">
                 <div className="cover-word-wrap"><h1 className="cover-word">SOCIALKING</h1></div>
               </div>
-              <div className="cover-corner cover-corner-bl">THE YELLOW ISSUE / Nº 001</div>
+              
               <div className="cover-corner cover-corner-br">MARCA COM INTENÇÃO.<br/><span>SCROLL TO EXPLORE ↓</span></div>
             </div>
           </SwarmCursor>
