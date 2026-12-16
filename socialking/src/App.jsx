@@ -65,43 +65,25 @@ function AccordionGallery() {
 }
 
 function CurvedInput({ onSubmit }) {
-  const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [expanded, setExpanded] = useState(false);
   const submit = (e) => {
     e.preventDefault();
-    const digits = phone.replace(/\D/g, '');
-    if (name.trim().length < 2) return setError('Escreve o teu nome para continuarmos.');
-    if (digits.length < 9) return setError('Confirma o teu número de WhatsApp.');
+    if (name.trim().length < 2) return setError('Escreve o teu nome.');
+    if (message.trim().length < 2) return setError('Escreve a tua mensagem.');
     setError('');
-    onSubmit({ name: name.trim(), phone: phone.trim() });
+    onSubmit({ name: name.trim(), message: message.trim() });
   };
   return (
-    <form className={`contact-form ${expanded ? 'form-expanded' : ''}`} onSubmit={submit}>
-      {!expanded ? (
-        <button className="form-open" type="button" onClick={() => setExpanded(true)} aria-expanded="false">
-          <span><small>VAMOS COMEÇAR</small><strong>O TEU NOME <i>+</i> O TEU WHATSAPP</strong></span>
-          <span className="form-open-icon"><Plus size={24}/></span>
-        </button>
-      ) : (
-        <div className="form-fields">
-          <div className="form-fields-heading">
-            <span>QUASE AÍ.</span>
-            <button type="button" className="form-close" onClick={() => setExpanded(false)} aria-label="Fechar formulário"><X size={17}/></button>
-          </div>
-          <label className="field-label" htmlFor="contact-name">O TEU NOME</label>
-          <input id="contact-name" className="line-input" value={name} onChange={e => setName(e.target.value)} placeholder="Como te chamamos?" autoComplete="name" required />
-          <label className="field-label" htmlFor="contact-phone">O TEU WHATSAPP</label>
-          <div className="curved-input">
-            <span className="input-prefix">+</span>
-            <input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="244 9XX XXX XXX" required />
-            <button className="contact-submit" type="submit"><span>ENVIAR PELO WHATSAPP</span><ArrowUpRight size={20} /></button>
-          </div>
-          {error && <p className="form-error" role="alert">{error}</p>}
-        </div>
-      )}
-      <div className="form-foot"><span>SEM COMPROMISSO. SÓ UMA CONVERSA.</span><span>WHATSAPP DIRECT <ArrowUpRight size={12} /></span></div>
+    <form className="contact-form" onSubmit={submit}>
+      <label className="field-label" htmlFor="contact-name">NOME</label>
+      <input id="contact-name" className="line-input" value={name} onChange={e => setName(e.target.value)} placeholder="O teu nome" autoComplete="name" required />
+      <label className="field-label" htmlFor="contact-message">MENSAGEM</label>
+      <textarea id="contact-message" className="line-input contact-message" value={message} onChange={e => setMessage(e.target.value)} placeholder="Escreve a tua mensagem..." rows={4} required />
+      {error && <p className="form-error" role="alert">{error}</p>}
+      <button className="contact-send" type="submit">ENVIAR PELO WHATSAPP <ArrowUpRight size={18} /></button>
+      <div className="form-foot"><span>SEM COMPROMISSO. SÓ UMA CONVERSA.</span><span>WHATSAPP DIRECT</span></div>
     </form>
   );
 }
@@ -138,12 +120,11 @@ export default function App() {
     return () => { ctx.revert(); ScrollTrigger.getAll().forEach(t => t.kill()); };
   }, []);
 
-  const openWhatsApp = ({ name, phone, plan = '' }) => {
-    const identity = name ? ` Sou ${name}.` : '';
-    const contact = phone ? ` O meu WhatsApp é ${phone}.` : '';
-    const interest = plan ? ` Tenho interesse no plano ${plan}.` : ' Gostaria de conversar sobre os vossos serviços.';
-    const message = `Olá, SocialKing!\\n\\n${identity.trim()}${contact.trim()}${interest}\\n\\nGostaria de saber mais informações e perceber como podemos avançar.`;
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  const openWhatsApp = ({ name = '', message = '', plan = '' }) => {
+    const text = plan
+      ? `Olá, SocialKing! Tenho interesse no plano ${plan}. Gostaria de receber mais informações.`
+      : `Olá, SocialKing!\\n\\nNome: ${name}\\n\\nMensagem: ${message}`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
   const goTo = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
 
@@ -274,7 +255,7 @@ export default function App() {
                 <div className="plan-price"><strong>{plan.price}</strong><span>KZ <small>/ MÊS</small></span></div>
                 <div className="plan-rule" />
                 <ul>{plan.items.map(item => <li key={item}><Check size={15}/>{item}</li>)}</ul>
-                <button className="plan-cta" onClick={() => openWhatsApp({name:'',phone:'',plan:plan.name})}>ESCOLHER {plan.name} <ArrowUpRight size={17}/></button>
+                <button className="plan-cta" onClick={() => openWhatsApp({plan:plan.name})}>QUERO O PLANO {plan.name} <ArrowUpRight size={17}/></button>
               </article>)}
             </div>
             <p className="pricing-note">* O investimento em publicidade e eventuais custos de influenciadores são definidos conforme as necessidades de cada campanha.</p>
