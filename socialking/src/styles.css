@@ -43,3 +43,9 @@
 .form-close:hover{border-color:var(--yellow);color:var(--yellow)}
 @keyframes formReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:680px){.form-open{min-height:88px;padding:16px}.form-open strong{font-size:19px}.form-open-icon{width:43px;height:43px}}
+
+
+/* Botão de envio do formulário de contacto */
+.curved-input .contact-submit{width:auto;min-width:174px;height:50px;padding:0 18px;border:0;border-radius:28px;background:var(--yellow);color:var(--black);display:flex;align-items:center;justify-content:center;gap:12px;font:500 9px var(--mono);letter-spacing:.055em;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.curved-input .contact-submit:hover{background:#fff;color:var(--black);transform:translateY(-1px)}
+@media(max-width:680px){.curved-input .contact-submit{min-width:0;padding:0 14px;font-size:8px;gap:7px}.curved-input .contact-submit svg{width:17px;height:17px}}
