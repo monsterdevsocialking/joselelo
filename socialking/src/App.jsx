@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Menu, X, Check } from 'lucide-react';
 import SwarmCursor from './components/SwarmCursor.jsx';
 import TechText from './components/TechText.jsx';
-import Lanyard from './components/Lanyard.jsx';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -140,12 +139,12 @@ export default function App() {
           <button type="button" onClick={() => goTo('manifesto')}>Manifesto</button>
           <button onClick={() => goTo('servicos')}>O que fazemos</button>
           <button onClick={() => goTo('planos')}>Planos</button>
-          <button onClick={() => goTo('equipa')}>A equipa</button>
+          <a className="nav-page-link" href="/nossa-equipa">Nossa Equipa</a>
           <button onClick={() => goTo('contacto')}>Contacto <ArrowUpRight size={13} /></button>
         </div>
         <button type="button" className="nav-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
-      {menuOpen && <div className="mobile-menu"><button onClick={() => goTo('manifesto')}>Manifesto <ArrowUpRight /></button><button onClick={() => goTo('servicos')}>O que fazemos <ArrowUpRight /></button><button onClick={() => goTo('planos')}>Planos <ArrowUpRight /></button><button onClick={() => goTo('equipa')}>A equipa <ArrowUpRight /></button><button onClick={() => goTo('contacto')}>Contacto <ArrowUpRight /></button><span>SOCIALKING — THE YELLOW ISSUE</span></div>}
+      {menuOpen && <div className="mobile-menu"><button onClick={() => goTo('manifesto')}>Manifesto <ArrowUpRight /></button><button onClick={() => goTo('servicos')}>O que fazemos <ArrowUpRight /></button><button onClick={() => goTo('planos')}>Planos <ArrowUpRight /></button><a href="/nossa-equipa">Nossa Equipa <ArrowUpRight /></a><button onClick={() => goTo('contacto')}>Contacto <ArrowUpRight /></button><span>SOCIALKING — THE YELLOW ISSUE</span></div>}
 
       <main>
         <section className="cover" id="top" ref={cover}>
@@ -278,59 +277,6 @@ export default function App() {
           </div>
         </section>
 
-
-        <section className="team-section section-dark" id="equipa">
-          <div className="section-shell">
-            <div className="section-top"><Eyebrow light>08 / QUEM ESTÁ POR TRÁS</Eyebrow><span className="mono muted">PESSOAS. VISÃO. EXECUÇÃO.</span></div>
-            <div className="team-heading reveal">
-              <h2>AS PESSOAS<br/>POR TRÁS DA <span>SOCIALKING.</span></h2>
-              <p>Uma equipa com visão, responsabilidade e vontade de transformar boas ideias em marcas relevantes.</p>
-            </div>
-            <article className="team-profile team-pca">
-              <div className="team-copy reveal">
-                <span className="team-role">01 / PCA</span>
-                <h3>Presidente do Conselho<br/>de Administração</h3>
-                <p>Define a visão, acompanha a direcção estratégica e assegura que cada decisão mantém a SocialKing fiel à sua ambição.</p>
-                <a className="team-portfolio" href="#trabalhos">VER PORTFÓLIO <ArrowUpRight size={17}/></a>
-              </div>
-              <div className="team-photo reveal">
-                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1100&q=88" alt="Fotografia provisória do Presidente do Conselho de Administração" loading="lazy"/>
-                <span className="team-photo-caption">PCA — SOCIALKING</span>
-              </div>
-            </article>
-            <article className="team-profile team-ceo">
-              <div className="team-copy reveal">
-                <span className="team-role">02 / CEO</span>
-                <h3>Chief Executive<br/>Officer</h3>
-                <p>Lidera a operação, transforma estratégia em acção e coordena o trabalho que aproxima marcas das pessoas certas.</p>
-                <a className="team-portfolio" href="#trabalhos">VER PORTFÓLIO <ArrowUpRight size={17}/></a>
-              </div>
-              <div className="team-lanyard reveal">
-                <div className="team-lanyard-label">IDENTIFICAÇÃO / EQUIPA EXECUTIVA</div>
-                <Lanyard
-                  frontImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=88"
-                  backImage="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=88"
-                  imageFit="cover"
-                  orientation="portrait"
-                  finish="glossy"
-                  cardColor="#ffffff"
-                  strapColor="#ffd400"
-                  metal="graphite"
-                  size={0.68}
-                  strapLength={0.58}
-                  gravity={0.85}
-                  damping={0.58}
-                  breeze={0.18}
-                  interactive
-                  intro
-                  className="team-lanyard-canvas"
-                />
-                <span className="team-photo-caption">CEO — SOCIALKING / CARTÃO INTERACTIVO</span>
-              </div>
-            </article>
-            <div className="team-footnote"><span>DUAS FUNÇÕES. UMA DIRECÇÃO.</span><span>CRIAMOS. CONECTAMOS. CONQUISTAMOS.</span></div>
-          </div>
-        </section>
 
         <section className="contact section-dark" id="contacto">
           <div className="section-shell">
