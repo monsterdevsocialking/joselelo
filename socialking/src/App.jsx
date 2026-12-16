@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Instagram, Menu, X, MoveUpRight, Plus, Minus, Check } from 'lucide-react';
+import SwarmCursor from './components/SwarmCursor.jsx';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -147,7 +148,29 @@ export default function App() {
 
       <main>
         <section className="cover" id="top" ref={cover}>
-          <div className="cover-center"><div className="cover-word-wrap"><h1 className="cover-word">SocialKing</h1></div></div>
+          <SwarmCursor
+            className="cover-swarm"
+            count={560}
+            size={2.15}
+            color="#171717"
+            accentColor="#ffffff"
+            spread={108}
+            speed={1}
+            swirl={0.58}
+            tail={0.55}
+            clickEffect="burst"
+            intro
+          >
+            <div className="cover-editorial">
+              <div className="cover-corner cover-corner-tl">AGÊNCIA CRIATIVA DIGITAL<br/><span>LUANDA · ANGOLA</span></div>
+              <div className="cover-corner cover-corner-tr">ESTRATÉGIA<br/>CRIATIVIDADE<br/>IMPACTO</div>
+              <div className="cover-center">
+                <div className="cover-word-wrap"><h1 className="cover-word">SOCIALKING</h1></div>
+              </div>
+              <div className="cover-corner cover-corner-bl">THE YELLOW ISSUE / Nº 001</div>
+              <div className="cover-corner cover-corner-br">MARCA COM INTENÇÃO.<br/><span>SCROLL TO EXPLORE ↓</span></div>
+            </div>
+          </SwarmCursor>
         </section>
 
         <section className="manifesto section-dark" id="manifesto">
