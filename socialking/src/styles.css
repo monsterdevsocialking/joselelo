@@ -67,10 +67,3 @@
 .contact-send{align-self:flex-start;margin-top:24px;min-height:52px;padding:0 20px;border:1px solid var(--yellow);background:var(--yellow);color:var(--black);display:inline-flex;align-items:center;justify-content:center;gap:18px;font:500 10px var(--mono);letter-spacing:.06em;transition:background .2s,color .2s}
 .contact-send:hover{background:transparent;color:var(--yellow)}
 @media(max-width:680px){.contact-form .contact-message{min-height:115px}.contact-send{width:100%;justify-content:space-between}}
-
-.footer-social-pending{font:8px var(--mono);letter-spacing:.06em;color:#ffffff65;display:flex;align-items:center}
-
-/* Link para a página independente Nossa Equipa */
-.nav-links .nav-page-link{border:0;background:none;color:var(--black);display:flex;align-items:center;gap:5px;padding:8px 0;font:500 10px var(--mono);letter-spacing:.08em;text-decoration:none}
-.nav-links .nav-page-link:hover{opacity:.5}
-.mobile-menu a{display:flex;justify-content:space-between;padding:18px 0;border:0;border-bottom:1px solid #080808;background:none;text-align:left;font:34px var(--display);text-decoration:none}
