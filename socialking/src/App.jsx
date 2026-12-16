@@ -95,7 +95,6 @@ export default function App() {
   const [activeFaq, setActiveFaq] = useState(0);
   const cover = useRef(null);
   const nav = useRef(null);
-  const progress = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -104,19 +103,12 @@ export default function App() {
         gsap.set('.reveal', { autoAlpha: 1, y: 0, clipPath: 'inset(0 0 0 0)' });
         return;
       }
-      ScrollTrigger.create({
-        trigger: cover.current, start: 'top top', end: 'bottom top',
-        onUpdate: self => {
-          if (nav.current) nav.current.classList.toggle('nav-visible', self.progress > .12);
-        }
-      });
       gsap.utils.toArray('.reveal').forEach((el) => {
         gsap.fromTo(el, { y: 42, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
       gsap.utils.toArray('.manifesto-line').forEach((el, i) => {
         gsap.fromTo(el, { x: i % 2 ? 50 : -50, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
       });
-      gsap.to(progress.current, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: .2 } });
       gsap.utils.toArray('.image-drift').forEach(el => {
         gsap.to(el, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
@@ -135,7 +127,6 @@ export default function App() {
 
   return (
     <>
-      <div className="scroll-progress" ref={progress} />
       <header className="site-nav" ref={nav}>
         <a href="#top" className="nav-logo" onClick={e => { e.preventDefault(); goTo('top'); }}>S<span>K</span><sup>®</sup></a>
         <div className="nav-links">
@@ -150,14 +141,7 @@ export default function App() {
 
       <main>
         <section className="cover" id="top" ref={cover}>
-          <div className="cover-top cover-meta"><span>AGÊNCIA CRIATIVA DIGITAL</span><span>LUANDA · ANGOLA</span></div>
-          <div className="cover-center">
-            <div className="cover-kicker cover-meta"><span>ESTRATÉGIA</span><i /> <span>CRIATIVIDADE</span><i /> <span>IMPACTO</span></div>
-            <div className="cover-word-wrap"><h1 className="cover-word">SOCIALKING<Lightbulb className="cover-lamp" aria-label="Símbolo da SocialKing" strokeWidth={2.4} /></h1></div>
-            <div className="cover-bottomline cover-meta"><span>CRIAMOS. CONECTAMOS. CONQUISTAMOS.</span><span>THE YELLOW ISSUE / Nº 001</span></div>
-          </div>
-          <div className="cover-foot cover-meta"><span>MARCA COM INTENÇÃO.</span><span>SCROLL TO EXPLORE <ArrowDownRight size={16} /></span></div>
-          <div className="cover-cross cross-one">+</div><div className="cover-cross cross-two">+</div>
+          <div className="cover-center"><div className="cover-word-wrap"><h1 className="cover-word">SOCIALKING<Lightbulb className="cover-lamp" aria-label="Símbolo da SocialKing" strokeWidth={2.4} /></h1></div></div>
         </section>
 
         <section className="manifesto section-dark" id="manifesto">
