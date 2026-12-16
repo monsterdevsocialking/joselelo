@@ -13,7 +13,7 @@ const teamMembers = [
   {id:'05',name:'NOME A DEFINIR',role:'FUNÇÃO A DEFINIR',description:'Descrição profissional a adicionar quando os dados desta pessoa forem confirmados.',specialties:'ESPECIALIDADES A DEFINIR',imagePath:'',imagePosition:'50% 50%',imageWidth:'55vw',imageHeight:'74vh',alignment:'left',background:'cream',animation:'rise',layout:'portrait',placeholder:'#8B9687'},
   {id:'06',name:'NOME A DEFINIR',role:'FUNÇÃO A DEFINIR',description:'Descrição profissional a adicionar quando os dados desta pessoa forem confirmados.',specialties:'ESPECIALIDADES A DEFINIR',imagePath:'',imagePosition:'50% 50%',imageWidth:'65vw',imageHeight:'82vh',alignment:'right',background:'forest',animation:'clip-right',layout:'wide',placeholder:'#31594D'},
   {id:'07',name:'NOME A DEFINIR',role:'FUNÇÃO A DEFINIR',description:'Descrição profissional a adicionar quando os dados desta pessoa forem confirmados.',specialties:'ESPECIALIDADES A DEFINIR',imagePath:'',imagePosition:'50% 40%',imageWidth:'45vw',imageHeight:'88vh',alignment:'left',background:'cream',animation:'zoom-soft',layout:'portrait',placeholder:'#6E7F70'},
-  {id:'08',name:'NOME A DEFINIR',role:'FUNÇÃO A DEFINIR',description:'Descrição profissional a adicionar quando os dados desta pessoa forem confirmados.',specialties:'ESPECIALIDADES A DEFINIR',imagePath:'',imagePosition:'50% 50%',imageWidth:'100vw',imageHeight:'90vh',alignment:'right',background:'ink',animation:'clip-up',layout:'full',placeholder:'#294A40'}
+  {id:'08',name:'NOME A DEFINIR',role:'FUNÇÃO A DEFINIR',description:'Descrição profissional a adicionar quando os dados desta pessoa forem confirmados.',specialties:'ESPECIALIDADES A DEFINIR',imagePath:'',imagePosition:'50% 50%',imageWidth:'90vw',imageHeight:'90vh',alignment:'right',background:'ink',animation:'clip-up',layout:'full',placeholder:'#294A40'}
 ];
 
 const root = document.querySelector('#members-root');
@@ -23,7 +23,7 @@ const escapeHTML = (value='') => String(value).replace(/[&<>"']/g, char => ({'&'
 
 function renderMember(member) {
   const reversed = member.alignment === 'right' ? 'is-reversed' : '';
-  const layout = member.layout === 'overlay' ? 'layout-overlay' : member.layout === 'wide' ? 'layout-wide' : '';
+  const layout = member.layout === 'overlay' ? 'layout-overlay' : member.layout === 'wide' ? 'layout-wide' : member.layout === 'full' ? 'layout-full' : '';
   const theme = member.background === 'forest' ? 'theme-forest' : member.background === 'ink' ? 'theme-ink' : '';
   const visual = member.imagePath
     ? `<img class="member-photo" src="${escapeHTML(member.imagePath)}" alt="Retrato de ${escapeHTML(member.name)}" loading="lazy" style="--image-position:${escapeHTML(member.imagePosition)}">`
