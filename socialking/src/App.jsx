@@ -95,7 +95,7 @@ function CurvedInput({ onSubmit }) {
           <div className="curved-input">
             <span className="input-prefix">+</span>
             <input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="244 9XX XXX XXX" required />
-            <button type="submit" aria-label="Enviar mensagem pelo WhatsApp"><ArrowUpRight size={23} /></button>
+            <button className="contact-submit" type="submit"><span>ENVIAR PELO WHATSAPP</span><ArrowUpRight size={20} /></button>
           </div>
           {error && <p className="form-error" role="alert">{error}</p>}
         </div>
