@@ -103,6 +103,12 @@ export default function App() {
         gsap.set('.reveal', { autoAlpha: 1, y: 0, clipPath: 'inset(0 0 0 0)' });
         return;
       }
+      ScrollTrigger.create({
+        trigger: cover.current, start: 'top top', end: 'bottom top',
+        onUpdate: self => {
+          if (nav.current) nav.current.classList.toggle('nav-visible', self.progress > .12);
+        }
+      });
       gsap.utils.toArray('.reveal').forEach((el) => {
         gsap.fromTo(el, { y: 42, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
