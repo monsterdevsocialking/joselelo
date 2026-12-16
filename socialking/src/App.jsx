@@ -137,13 +137,13 @@ export default function App() {
       <header className="site-nav" ref={nav}>
         <a href="#top" className="nav-logo" onClick={e => { e.preventDefault(); goTo('top'); }}>SocialKing</a>
         <div className="nav-links">
-          <button onClick={() => goTo('manifesto')}>Manifesto</button>
+          <button type="button" onClick={() => goTo('manifesto')}>Manifesto</button>
           <button onClick={() => goTo('servicos')}>O que fazemos</button>
           <button onClick={() => goTo('planos')}>Planos</button>
           <button onClick={() => goTo('equipa')}>A equipa</button>
           <button onClick={() => goTo('contacto')}>Contacto <ArrowUpRight size={13} /></button>
         </div>
-        <button className="nav-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>{menuOpen ? <X /> : <Menu />}</button>
+        <button type="button" className="nav-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
       {menuOpen && <div className="mobile-menu"><button onClick={() => goTo('manifesto')}>Manifesto <ArrowUpRight /></button><button onClick={() => goTo('servicos')}>O que fazemos <ArrowUpRight /></button><button onClick={() => goTo('planos')}>Planos <ArrowUpRight /></button><button onClick={() => goTo('equipa')}>A equipa <ArrowUpRight /></button><button onClick={() => goTo('contacto')}>Contacto <ArrowUpRight /></button><span>SOCIALKING — THE YELLOW ISSUE</span></div>}
 
@@ -345,7 +345,7 @@ export default function App() {
       </main>
       <footer className="footer">
         <div className="footer-top"><a href="#top" className="footer-brand">SocialKing</a><span className="mono">THE YELLOW ISSUE / Nº 001</span></div>
-        <div className="footer-bottom"><span>© SOCIALKING 2026. TODOS OS DIREITOS RESERVADOS.</span><div><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={12}/></a><a href="mailto:gruposocialking@gmail.com">EMAIL <ArrowUpRight size={12}/></a><a href="https://wa.me/244940378800" target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={12}/></a></div><a href="#top" className="back-top">BACK TO TOP ↑</a></div>
+        <div className="footer-bottom"><span>© SOCIALKING 2026. TODOS OS DIREITOS RESERVADOS.</span><div><span className="footer-social-pending">INSTAGRAM / PERFIL A CONFIGURAR</span><a href="mailto:gruposocialking@gmail.com">EMAIL <ArrowUpRight size={12}/></a><a href="https://wa.me/244940378800" target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={12}/></a></div><a href="#top" className="back-top">BACK TO TOP ↑</a></div>
       </footer>
     </>
   );
