@@ -49,3 +49,9 @@
 .curved-input .contact-submit{width:auto;min-width:174px;height:50px;padding:0 18px;border:0;border-radius:28px;background:var(--yellow);color:var(--black);display:flex;align-items:center;justify-content:center;gap:12px;font:500 9px var(--mono);letter-spacing:.055em;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
 .curved-input .contact-submit:hover{background:#fff;color:var(--black);transform:translateY(-1px)}
 @media(max-width:680px){.curved-input .contact-submit{min-width:0;padding:0 14px;font-size:8px;gap:7px}.curved-input .contact-submit svg{width:17px;height:17px}}
+
+
+/* React Bits TechText — SocialKing cover wordmark */
+.cover-word-wrap .cover-tech-text{width:100%;height:clamp(112px,20vw,290px);color:#080808;pointer-events:auto;position:relative}
+.cover-word-wrap .cover-tech-text canvas{pointer-events:none}
+@media(max-width:680px){.cover-word-wrap .cover-tech-text{height:clamp(78px,23vw,150px)}}
