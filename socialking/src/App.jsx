@@ -67,26 +67,40 @@ function CurvedInput({ onSubmit }) {
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState('');
+  const [expanded, setExpanded] = useState(false);
   const submit = (e) => {
     e.preventDefault();
-    const digits = phone.replace(/\D/g, '');
+    const digits = phone.replace(/\\D/g, '');
     if (name.trim().length < 2) return setError('Escreve o teu nome para continuarmos.');
     if (digits.length < 9) return setError('Confirma o teu número de WhatsApp.');
     setError('');
     onSubmit({ name: name.trim(), phone: phone.trim() });
   };
   return (
-    <form className="contact-form" onSubmit={submit}>
-      <label className="field-label" htmlFor="contact-name">O TEU NOME</label>
-      <input id="contact-name" className="line-input" value={name} onChange={e => setName(e.target.value)} placeholder="Como te chamamos?" autoComplete="name" required />
-      <label className="field-label" htmlFor="contact-phone">O TEU WHATSAPP</label>
-      <div className="curved-input">
-        <span className="input-prefix">+</span>
-        <input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="244 9XX XXX XXX" required />
-        <button type="submit" aria-label="Falar connosco pelo WhatsApp"><ArrowUpRight size={23} /></button>
-      </div>
+    <form className={`contact-form ${expanded ? 'form-expanded' : ''}`} onSubmit={submit}>
+      {!expanded ? (
+        <button className="form-open" type="button" onClick={() => setExpanded(true)} aria-expanded="false">
+          <span><small>VAMOS COMEÇAR</small><strong>O TEU NOME <i>+</i> O TEU WHATSAPP</strong></span>
+          <span className="form-open-icon"><Plus size={24}/></span>
+        </button>
+      ) : (
+        <div className="form-fields">
+          <div className="form-fields-heading">
+            <span>QUASE AÍ.</span>
+            <button type="button" className="form-close" onClick={() => setExpanded(false)} aria-label="Fechar formulário"><X size={17}/></button>
+          </div>
+          <label className="field-label" htmlFor="contact-name">O TEU NOME</label>
+          <input id="contact-name" className="line-input" value={name} onChange={e => setName(e.target.value)} placeholder="Como te chamamos?" autoComplete="name" required />
+          <label className="field-label" htmlFor="contact-phone">O TEU WHATSAPP</label>
+          <div className="curved-input">
+            <span className="input-prefix">+</span>
+            <input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="244 9XX XXX XXX" required />
+            <button type="submit" aria-label="Enviar mensagem pelo WhatsApp"><ArrowUpRight size={23} /></button>
+          </div>
+          {error && <p className="form-error" role="alert">{error}</p>}
+        </div>
+      )}
       <div className="form-foot"><span>SEM COMPROMISSO. SÓ UMA CONVERSA.</span><span>WHATSAPP DIRECT <ArrowUpRight size={12} /></span></div>
-      {error && <p className="form-error" role="alert">{error}</p>}
     </form>
   );
 }
@@ -127,7 +141,7 @@ export default function App() {
     const identity = name ? ` Sou ${name}.` : '';
     const contact = phone ? ` O meu WhatsApp é ${phone}.` : '';
     const interest = plan ? ` Tenho interesse no plano ${plan}.` : ' Gostaria de conversar sobre os vossos serviços.';
-    const message = `Olá, SocialKing!${identity}${contact}${interest}`;
+    const message = `Olá, SocialKing!\\n\\n${identity.trim()}${contact.trim()}${interest}\\n\\nGostaria de saber mais informações e perceber como podemos avançar.`;
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
   const goTo = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
