@@ -102,3 +102,5 @@
  .team-lanyard{height:470px}
  .team-footnote{font-size:7px;line-height:1.6}
 }
+
+.footer-social-pending{font:8px var(--mono);letter-spacing:.06em;color:#ffffff65;display:flex;align-items:center}
