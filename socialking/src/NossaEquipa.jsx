@@ -43,8 +43,8 @@ function Member({ member }) {
           cardColor="#ffffff"
           strapColor={member.strap}
           metal="graphite"
-          size={0.62}
-          strapLength={0.68}
+          size={0.48}
+          strapLength={1}
           gravity={0.9}
           damping={0.48}
           elasticity={0.62}
