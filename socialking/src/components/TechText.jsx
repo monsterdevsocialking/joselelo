@@ -211,5 +211,5 @@ export default function TechText({
     };
   }, [text, fontFamily, fontWeight, fontSize, letterSpacing, color, accentColor, align, reach, dashLength, dashGap, strokeWidth, lineStyle, reveal, specks, selection, labels, draggable, bounce, sweep, speed, clickKick, intro, introDuration, guides]);
 
-  return <div ref={host} className={`tech-text ${className}`.trim()} style={style} role="img" aria-label={text}><canvas ref={canvas} className="tech-text-canvas" /></div>;
+  return <div ref={host} className={`tech-text ${className}`.trim()} style={style} role="img" aria-label={text}><span className="tech-text-label" aria-hidden="true">{text}</span><canvas ref={canvas} className="tech-text-canvas" aria-hidden="true" /></div>;
 }
