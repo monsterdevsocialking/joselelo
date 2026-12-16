@@ -127,7 +127,7 @@ export default function App() {
     return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   };
   const openWhatsApp = (data) => {
-    window.open(whatsappUrl(data), '_blank', 'noopener,noreferrer');
+    window.location.assign(whatsappUrl(data));
   };
   const goTo = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
 
@@ -136,15 +136,14 @@ export default function App() {
       <header className="site-nav" ref={nav}>
         <a href="#top" className="nav-logo" onClick={e => { e.preventDefault(); goTo('top'); }}>SocialKing</a>
         <div className="nav-links">
-          <button type="button" onClick={() => goTo('manifesto')}>Manifesto</button>
+          <button onClick={() => goTo('manifesto')}>Manifesto</button>
           <button onClick={() => goTo('servicos')}>O que fazemos</button>
           <button onClick={() => goTo('planos')}>Planos</button>
-          <a className="nav-page-link" href="/nossa-equipa">Nossa Equipa</a>
           <button onClick={() => goTo('contacto')}>Contacto <ArrowUpRight size={13} /></button>
         </div>
-        <button type="button" className="nav-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>{menuOpen ? <X /> : <Menu />}</button>
+        <button className="nav-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
-      {menuOpen && <div className="mobile-menu"><button onClick={() => goTo('manifesto')}>Manifesto <ArrowUpRight /></button><button onClick={() => goTo('servicos')}>O que fazemos <ArrowUpRight /></button><button onClick={() => goTo('planos')}>Planos <ArrowUpRight /></button><a href="/nossa-equipa">Nossa Equipa <ArrowUpRight /></a><button onClick={() => goTo('contacto')}>Contacto <ArrowUpRight /></button><span>SOCIALKING — THE YELLOW ISSUE</span></div>}
+      {menuOpen && <div className="mobile-menu"><button onClick={() => goTo('manifesto')}>Manifesto <ArrowUpRight /></button><button onClick={() => goTo('servicos')}>O que fazemos <ArrowUpRight /></button><button onClick={() => goTo('planos')}>Planos <ArrowUpRight /></button><button onClick={() => goTo('contacto')}>Contacto <ArrowUpRight /></button><span>SOCIALKING — THE YELLOW ISSUE</span></div>}
 
       <main>
         <section className="cover" id="top" ref={cover}>
@@ -259,7 +258,7 @@ export default function App() {
                 <div className="plan-price"><strong>{plan.price}</strong><span>KZ <small>/ MÊS</small></span></div>
                 <div className="plan-rule" />
                 <ul>{plan.items.map(item => <li key={item}><Check size={15}/>{item}</li>)}</ul>
-                <a className="plan-cta" href={whatsappUrl({plan:plan.name})} target="_blank" rel="noopener noreferrer" onClick={(event) => { event.preventDefault(); window.open(whatsappUrl({plan:plan.name}), "_blank", "noopener,noreferrer"); }}>QUERO O PLANO {plan.name} <ArrowUpRight size={17}/></a>
+                <a className="plan-cta" href={whatsappUrl({plan:plan.name})} target="_blank" rel="noopener noreferrer">QUERO O PLANO {plan.name} <ArrowUpRight size={17}/></a>
               </article>)}
             </div>
             <p className="pricing-note">* O investimento em publicidade e eventuais custos de influenciadores são definidos conforme as necessidades de cada campanha.</p>
@@ -277,10 +276,9 @@ export default function App() {
           </div>
         </section>
 
-
         <section className="contact section-dark" id="contacto">
           <div className="section-shell">
-            <div className="section-top"><Eyebrow light>09 / O PRÓXIMO CAPÍTULO</Eyebrow><span className="mono muted">LET'S MAKE IT COUNT.</span></div>
+            <div className="section-top"><Eyebrow light>08 / O PRÓXIMO CAPÍTULO</Eyebrow><span className="mono muted">LET'S MAKE IT COUNT.</span></div>
             <div className="contact-heading"><h2>A TUA MARCA<br/>PODE IR <span>MAIS LONGE.</span></h2><p>Conta-nos onde queres chegar. Nós ajudamos a pensar no caminho.</p></div>
             <div className="contact-grid">
               <div className="contact-left"><CurvedInput onSubmit={openWhatsApp}/><div className="direct-contact"><span className="mono">OU CONTACTA-NOS DIRECTAMENTE</span><a href="https://wa.me/244940378800" target="_blank" rel="noreferrer">+244 940 378 800 <ArrowUpRight size={15}/></a><a href="mailto:gruposocialking@gmail.com">GRUPOSOCIALKING@GMAIL.COM <ArrowUpRight size={15}/></a></div></div>
@@ -291,7 +289,7 @@ export default function App() {
       </main>
       <footer className="footer">
         <div className="footer-top"><a href="#top" className="footer-brand">SocialKing</a><span className="mono">THE YELLOW ISSUE / Nº 001</span></div>
-        <div className="footer-bottom"><span>© SOCIALKING 2026. TODOS OS DIREITOS RESERVADOS.</span><div><span className="footer-social-pending">INSTAGRAM / PERFIL A CONFIGURAR</span><a href="mailto:gruposocialking@gmail.com">EMAIL <ArrowUpRight size={12}/></a><a href="https://wa.me/244940378800" target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={12}/></a></div><a href="#top" className="back-top">BACK TO TOP ↑</a></div>
+        <div className="footer-bottom"><span>© SOCIALKING 2026. TODOS OS DIREITOS RESERVADOS.</span><div><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={12}/></a><a href="mailto:gruposocialking@gmail.com">EMAIL <ArrowUpRight size={12}/></a><a href="https://wa.me/244940378800" target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={12}/></a></div><a href="#top" className="back-top">BACK TO TOP ↑</a></div>
       </footer>
     </>
   );
