@@ -68,39 +68,9 @@
 .contact-send:hover{background:transparent;color:var(--yellow)}
 @media(max-width:680px){.contact-form .contact-message{min-height:115px}.contact-send{width:100%;justify-content:space-between}}
 
-/* SocialKing team page */
-.team-section{padding:0 0 120px;overflow:hidden}
-.team-heading{display:flex;align-items:end;justify-content:space-between;gap:38px;padding:95px 0 70px}
-.team-heading h2{font:clamp(58px,9.2vw,130px)/.86 var(--display);letter-spacing:-.035em;margin:0}
-.team-heading h2 span{color:var(--yellow)}
-.team-heading p{max-width:300px;margin:0 0 7px;color:#ffffffa6;font-size:14px;line-height:1.65}
-.team-profile{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;padding:55px 0;border-top:1px solid #ffffff40}
-.team-profile.team-ceo{border-bottom:1px solid #ffffff40}
-.team-copy{max-width:500px}
-.team-role{font:10px var(--mono);letter-spacing:.13em;color:var(--yellow)}
-.team-copy h3{font:clamp(35px,4.8vw,66px)/.95 var(--display);letter-spacing:-.02em;margin:22px 0}
-.team-copy p{max-width:410px;color:#ffffffa6;font-size:15px;line-height:1.7;margin:0 0 30px}
-.team-portfolio{display:inline-flex;align-items:center;gap:18px;padding:0 0 10px;border-bottom:1px solid var(--yellow);color:var(--yellow);font:10px var(--mono);letter-spacing:.1em;transition:gap .2s,color .2s}
-.team-portfolio:hover{gap:27px;color:#fff}
-.team-photo{position:relative;justify-self:end;width:min(100%,520px);aspect-ratio:4/5;overflow:hidden;background:#202020}
-.team-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
-.team-photo:hover img{transform:scale(1.035);filter:grayscale(.2) contrast(1.05)}
-.team-photo-caption{position:absolute;left:16px;bottom:15px;font:9px var(--mono);letter-spacing:.12em;color:#fff;text-shadow:0 1px 6px #000}
-.team-lanyard{position:relative;justify-self:end;width:min(100%,520px);height:570px;background:radial-gradient(ellipse at 50% 48%,#242424 0%,#080808 68%);overflow:hidden}
-.team-lanyard-label{position:absolute;z-index:2;top:18px;left:18px;color:#ffffff75;font:9px var(--mono);letter-spacing:.12em;pointer-events:none}
-.team-lanyard-canvas{position:absolute;inset:0;width:100%;height:100%}
-.team-footnote{display:flex;justify-content:space-between;gap:20px;padding-top:22px;color:#ffffff75;font:9px var(--mono);letter-spacing:.09em}
-@media(max-width:760px){
- .team-section{padding-bottom:80px}
- .team-heading{display:block;padding:70px 0 45px}
- .team-heading h2{font-size:16vw}
- .team-heading p{margin-top:24px;font-size:13px}
- .team-profile{grid-template-columns:1fr;gap:30px;padding:38px 0}
- .team-profile .team-copy{order:1}
- .team-profile .team-photo,.team-profile .team-lanyard{order:2;justify-self:stretch;width:100%}
- .team-photo{aspect-ratio:4/4.5}
- .team-lanyard{height:470px}
- .team-footnote{font-size:7px;line-height:1.6}
-}
-
 .footer-social-pending{font:8px var(--mono);letter-spacing:.06em;color:#ffffff65;display:flex;align-items:center}
+
+/* Link para a página independente Nossa Equipa */
+.nav-links .nav-page-link{border:0;background:none;color:var(--black);display:flex;align-items:center;gap:5px;padding:8px 0;font:500 10px var(--mono);letter-spacing:.08em;text-decoration:none}
+.nav-links .nav-page-link:hover{opacity:.5}
+.mobile-menu a{display:flex;justify-content:space-between;padding:18px 0;border:0;border-bottom:1px solid #080808;background:none;text-align:left;font:34px var(--display);text-decoration:none}
