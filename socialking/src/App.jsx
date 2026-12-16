@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Instagram, Menu, X, MoveUpRight, Plus, Minus, Check } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Menu, X, Check } from 'lucide-react';
 import SwarmCursor from './components/SwarmCursor.jsx';
 import TechText from './components/TechText.jsx';
 import gsap from 'gsap';
@@ -90,7 +90,6 @@ function CurvedInput({ onSubmit }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeFaq, setActiveFaq] = useState(0);
   const cover = useRef(null);
   const nav = useRef(null);
 
@@ -98,7 +97,8 @@ export default function App() {
     const ctx = gsap.context(() => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
-        gsap.set('.reveal', { autoAlpha: 1, y: 0, clipPath: 'inset(0 0 0 0)' });
+        gsap.set('.reveal, .manifesto-line', { autoAlpha: 1, y: 0, x: 0, clipPath: 'inset(0 0 0 0)' });
+        nav.current?.classList.add('nav-visible');
         return;
       }
       ScrollTrigger.create({
