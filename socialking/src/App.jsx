@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Instagram, Menu, X, MoveUpRight, Plus, Minus, Check } from 'lucide-react';
 import SwarmCursor from './components/SwarmCursor.jsx';
+import TechText from './components/TechText.jsx';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -183,7 +184,7 @@ export default function App() {
               <div className="cover-corner cover-corner-tl">AGÊNCIA CRIATIVA DIGITAL<br/><span>LUANDA · ANGOLA</span></div>
               <div className="cover-corner cover-corner-tr">ESTRATÉGIA<br/>CRIATIVIDADE<br/>IMPACTO</div>
               <div className="cover-center">
-                <div className="cover-word-wrap"><h1 className="cover-word">SOCIALKING</h1></div>
+                <div className="cover-word-wrap"><TechText className="cover-tech-text" text="SOCIALKING" fontFamily="Anton, Impact, sans-serif" fontWeight={400} fontSize={236} letterSpacing={-0.075} color="#080808" accentColor="#080808" reveal="letter" reach={200} dashLength={4} dashGap={2} specks={15} intro="none" clickKick guides={false} sweep={false} /></div>
               </div>
               
               <div className="cover-corner cover-corner-br">MARCA COM INTENÇÃO.<br/><span>SCROLL TO EXPLORE ↓</span></div>
