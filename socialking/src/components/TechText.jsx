@@ -39,7 +39,7 @@ export default function TechText({
     const el = canvas.current;
     const ctx = el?.getContext('2d');
     if (!node || !el || !ctx) return;
-    let w = 1, h = 1, dpr = 1, raf = 0, start = performance.now();
+    let w = 1, h = 1, dpr = 1, raf = 0, start = performance.now(), fittedSize = fontSize;
     let pointer = { x: 0, y: 0, inside: false };
     let dragged = -1, dragOffset = { x: 0, y: 0 };
     let kick = 0;
@@ -61,6 +61,7 @@ export default function TechText({
       const rawWidth = measure.actualBoundingBoxLeft + measure.actualBoundingBoxRight || measure.width;
       const rawHeight = measure.actualBoundingBoxAscent + measure.actualBoundingBoxDescent || fontSize;
       const size = fontSize * Math.min(1, w * .9 / Math.max(rawWidth, 1), h * .72 / Math.max(rawHeight, 1));
+      fittedSize = size;
       ctx.font = `${fontWeight} ${size}px ${family}`;
       if ('letterSpacing' in ctx) ctx.letterSpacing = `${letterSpacing * size}px`;
       const chars = Array.from(text).filter(ch => ch.trim());
@@ -102,7 +103,7 @@ export default function TechText({
       const focus = activeIndex();
       const family = fontFamily || getComputedStyle(node).fontFamily || 'sans-serif';
       const sample = glyphs[0];
-      const size = sample ? Math.min(fontSize, h * .7) : fontSize;
+      const size = sample ? fittedSize : fontSize;
       ctx.font = `${fontWeight} ${size}px ${family}`;
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = 'left';
