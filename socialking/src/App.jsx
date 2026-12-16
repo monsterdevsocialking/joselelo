@@ -150,14 +150,18 @@ export default function App() {
         <section className="cover" id="top" ref={cover}>
           <SwarmCursor
             className="cover-swarm"
-            count={560}
-            size={2.15}
+            count={680}
+            size={2.35}
             color="#171717"
             accentColor="#ffffff"
-            spread={108}
-            speed={1}
-            swirl={0.58}
-            tail={0.55}
+            spread={104}
+            speed={1.05}
+            swirl={0.68}
+            tail={0.58}
+            trail={0.72}
+            wander={0.42}
+            depth={0.55}
+            idle="roam"
             clickEffect="burst"
             intro
           >
