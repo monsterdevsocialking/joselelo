@@ -55,3 +55,15 @@
 .cover-word-wrap .cover-tech-text{width:100%;height:clamp(112px,20vw,290px);color:#080808;pointer-events:auto;position:relative}
 .cover-word-wrap .cover-tech-text canvas{pointer-events:none}
 @media(max-width:680px){.cover-word-wrap .cover-tech-text{height:clamp(78px,23vw,150px)}}
+
+
+/* Formulário simples: nome + mensagem, sem etapas nem campos adicionais */
+.contact-form{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.contact-form .field-label{margin:20px 0 8px}
+.contact-form .line-input{display:block;width:100%;font:15px/1.5 Inter,Arial,sans-serif}
+.contact-form .contact-message{min-height:130px;resize:vertical;border:0;border-bottom:1px solid #ffffff65;border-radius:0;background:transparent;color:#fff;padding:12px 0 14px;outline:none}
+.contact-form .contact-message:focus{border-color:var(--yellow)}
+.contact-form .contact-message::placeholder{color:#ffffff55}
+.contact-send{align-self:flex-start;margin-top:24px;min-height:52px;padding:0 20px;border:1px solid var(--yellow);background:var(--yellow);color:var(--black);display:inline-flex;align-items:center;justify-content:center;gap:18px;font:500 10px var(--mono);letter-spacing:.06em;transition:background .2s,color .2s}
+.contact-send:hover{background:transparent;color:var(--yellow)}
+@media(max-width:680px){.contact-form .contact-message{min-height:115px}.contact-send{width:100%;justify-content:space-between}}
